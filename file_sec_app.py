@@ -75,81 +75,130 @@ async def read_upload(e):
     return e.name, e.content.read()
 
 
-# ---------- Look ----------
+# ---------- Look (bright cartoon style) ----------
+
+FONT_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
+             '<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700'
+             '&display=swap" rel="stylesheet">')
 
 CSS = """
+:root { --navy: #1b3a5c; --soft: #5b7a99; }
 body {
-    background-color: #070b1f;
-    background-image:
-        radial-gradient(circle at 15% 0%, rgba(0,229,255,.28), transparent 45%),
-        radial-gradient(circle at 90% 8%, rgba(255,43,214,.24), transparent 40%),
-        linear-gradient(rgba(0,229,255,.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,229,255,.05) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    font-family: "Fredoka", "Baloo 2", "Trebuchet MS", "Comic Sans MS", system-ui, sans-serif;
+    background: linear-gradient(180deg, #6fd3ff 0%, #b8ebff 55%, #e9fbff 100%);
     background-attachment: fixed;
-    color: #fff;
-    font-family: "Segoe UI", system-ui, sans-serif;
+    color: var(--navy);
 }
-.lock { font-size: 4rem; animation: glow 2.5s ease-in-out infinite; }
-@keyframes glow {
-    0%, 100% { filter: drop-shadow(0 0 8px #00e5ff); }
-    50% { filter: drop-shadow(0 0 22px #ff2bd6); }
+/* soft white clouds and a green hill */
+body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+        radial-gradient(ellipse 110px 42px at 10% 12%, #fff 98%, transparent 100%),
+        radial-gradient(ellipse 80px 38px at 15% 10%, #fff 98%, transparent 100%),
+        radial-gradient(ellipse 120px 44px at 82% 20%, #fff 98%, transparent 100%),
+        radial-gradient(ellipse 80px 36px at 88% 17%, #fff 98%, transparent 100%),
+        radial-gradient(ellipse 100px 38px at 70% 6%, rgba(255,255,255,.9) 98%, transparent 100%);
 }
+body::after {
+    content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 90px;
+    z-index: 0; pointer-events: none;
+    background:
+        radial-gradient(ellipse 55% 100% at 25% 100%, #7be07f 98%, transparent 100%),
+        radial-gradient(ellipse 60% 90% at 78% 100%, #5ed36b 98%, transparent 100%);
+}
+.decor {
+    position: fixed; font-size: 2.2rem; opacity: .9; z-index: 0; pointer-events: none;
+    animation: floaty 4s ease-in-out infinite;
+}
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-6deg); }
+                    50% { transform: translateY(-14px) rotate(6deg); } }
+@media (max-width: 700px) { .decor { display: none; } }
+
+.mascot { font-size: 3.4rem; animation: bounce 2s ease-in-out infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .title {
-    font-size: clamp(1.9rem, 7vw, 3.1rem); font-weight: 800; text-align: center;
-    background: linear-gradient(90deg, #00e5ff, #7cffcb, #ff2bd6);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+    font-size: clamp(2rem, 8vw, 3.4rem); font-weight: 700; text-align: center; line-height: 1.1;
+    color: #ffd60a; -webkit-text-stroke: 3px #1b4b8f; paint-order: stroke fill;
+    text-shadow: 0 5px 0 #1b4b8f;
 }
-.tagline { font-size: clamp(1rem, 3.6vw, 1.3rem); color: #bfefff; text-align: center; }
+.tagline {
+    font-size: clamp(1rem, 3.8vw, 1.3rem); font-weight: 600; text-align: center; color: #12457f;
+}
+.badge-kid {
+    background: #fff; border: 3px solid var(--bc); color: var(--navy); font-weight: 600;
+    border-radius: 999px; padding: .2rem .85rem; font-size: .95rem;
+}
+.q-btn-group {
+    border: 4px solid #1b4b8f; border-radius: 999px; overflow: hidden;
+    box-shadow: 0 6px 0 rgba(27, 75, 143, .35);
+}
+
 .panel {
-    background: rgba(10, 16, 48, .88) !important;
-    border: 1px solid rgba(0, 229, 255, .45) !important;
-    border-radius: 20px !important;
-    box-shadow: 0 0 24px rgba(0, 229, 255, .18) !important;
-    color: #fff !important;
+    background: #fff !important; color: var(--navy) !important;
+    border: 4px solid var(--b, #3a86ff) !important; border-radius: 28px !important;
+    box-shadow: 0 8px 0 rgba(27, 75, 143, .22) !important;
+    position: relative; z-index: 1;
 }
+.panel-blue { --b: #3a86ff; }
+.panel-pink { --b: #ff5da2; }
+.panel-green { --b: #2ecc71; }
+.panel-orange { --b: #ff9f1c; }
 .step-num {
-    width: 2.3rem; height: 2.3rem; border-radius: 50%;
+    width: 2.6rem; height: 2.6rem; border-radius: 50%; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; color: #070b1f; flex-shrink: 0;
-    background: linear-gradient(135deg, #00e5ff, #7cffcb);
+    font-size: 1.3rem; font-weight: 700; color: #fff; background: var(--b);
+    border: 3px solid #fff; box-shadow: 0 3px 0 rgba(0, 0, 0, .2);
 }
-.step-title { font-size: 1.3rem; font-weight: 700; }
-.hint { color: #a9c7ff; font-size: .95rem; }
+.step-title { font-size: 1.45rem; font-weight: 700; color: var(--navy); }
+.hint { color: var(--soft); font-size: 1rem; font-weight: 500; }
+
+.chosen {
+    background: #f3f8ff; border: 3px dashed #9ec5ff; border-radius: 16px;
+    padding: .6rem 1rem; width: 100%; color: var(--navy); font-weight: 600; word-break: break-all;
+}
+.chosen.ok { background: #eafff0; border-color: #2ecc71; color: #14532d; }
+.kid-upload.q-uploader {
+    width: 100%; max-width: 100%; border: 4px dashed #3a86ff; border-radius: 22px;
+    box-shadow: none; background: #eaf4ff;
+}
+.kid-upload .q-uploader__header { background: #3a86ff; border-radius: 16px; }
+.kid-upload .q-uploader__title { font-size: 1.15rem; font-weight: 600; }
+.kid-upload .q-uploader__list { display: none !important; min-height: 0 !important; padding: 0 !important; }
+
 .warn {
-    background: rgba(255, 230, 0, .1); border: 2px solid #ffe600; color: #fff6a8;
-    border-radius: 14px; padding: .7rem 1rem; width: 100%;
+    background: #fff8c5; border: 3px dashed #ffb703; border-radius: 18px; color: #7a4b00;
+    padding: .7rem 1rem; width: 100%; font-weight: 600; transform: rotate(-.4deg);
 }
-.big-btn {
-    font-size: 1.25rem !important; font-weight: 800 !important;
-    padding: .7rem 1.8rem !important; border-radius: 14px !important;
-    background: linear-gradient(135deg, #00e5ff, #2979ff) !important;
-    color: #fff !important; box-shadow: 0 0 22px rgba(0, 229, 255, .55) !important;
+.candy {
+    font-size: 1.4rem !important; font-weight: 700 !important; color: #fff !important;
+    border-radius: 999px !important; padding: .55rem 2.1rem !important; border: 4px solid #fff !important;
+    transition: transform .08s;
 }
-.pink-btn {
-    font-size: 1.25rem !important; font-weight: 800 !important;
-    padding: .7rem 1.8rem !important; border-radius: 14px !important;
-    background: linear-gradient(135deg, #ff2bd6, #7c4dff) !important;
-    color: #fff !important; box-shadow: 0 0 22px rgba(255, 43, 214, .55) !important;
-}
-.alt-btn {
-    font-size: 1rem !important; font-weight: 700 !important;
-    border-radius: 14px !important; border: 2px solid #00e5ff !important; color: #7cf3ff !important;
+.candy:active { transform: translateY(4px); }
+.q-btn.candy.candy-green { background: #2ecc71 !important; box-shadow: 0 7px 0 #1a9c52 !important; }
+.q-btn.candy.candy-orange { background: #ff9f1c !important; box-shadow: 0 7px 0 #c97800 !important; }
+.q-btn.candy-outline {
+    font-size: 1.1rem !important; font-weight: 700 !important; background: #fff !important;
+    color: #1d5fd1 !important; border: 4px solid #3a86ff !important; border-radius: 999px !important;
 }
 .result {
-    border: 3px solid var(--c); box-shadow: 0 0 32px var(--glow);
-    border-radius: 22px; padding: 1.2rem; background: rgba(10, 16, 48, .92); width: 100%;
+    background: #fff; border: 5px solid var(--c); border-radius: 28px; padding: 1.2rem; width: 100%;
+    box-shadow: 0 8px 0 var(--shadow); animation: pop .45s ease-out; position: relative; z-index: 1;
 }
-.result-emoji { font-size: 3.6rem; line-height: 1; }
-.result-title { font-size: clamp(1.7rem, 7vw, 2.5rem); font-weight: 900; color: var(--c); }
-.chosen {
-    border: 2px dashed #00e5ff; border-radius: 14px; padding: .6rem 1rem;
-    width: 100%; color: #bff8ff;
+@keyframes pop { 0% { transform: scale(.85); opacity: 0; } 70% { transform: scale(1.04); }
+                 100% { transform: scale(1); opacity: 1; } }
+.result-emoji { font-size: 3.8rem; line-height: 1; }
+.result-title { font-size: clamp(1.8rem, 7vw, 2.6rem); font-weight: 700; color: var(--t); }
+.result-text { font-size: 1.15rem; color: var(--navy); font-weight: 500; }
+.footer-pill {
+    background: rgba(255, 255, 255, .85); border-radius: 999px; padding: .5rem 1.2rem;
+    color: var(--navy); font-weight: 600; text-align: center;
 }
 """
 
-GOOD = "--c: #00ff9c; --glow: rgba(0,255,156,.45)"
-BAD = "--c: #ff3b5c; --glow: rgba(255,59,92,.5)"
+GOOD = "--c: #2ecc71; --t: #16a34a; --shadow: rgba(46,204,113,.35)"
+BAD = "--c: #ff6b6b; --t: #dc2626; --shadow: rgba(255,107,107,.35)"
+INPUT_PROPS = "outlined rounded bg-color=white color=orange-7"
 
 
 def render_result(good, emoji, title, message, rows=()):
@@ -157,10 +206,10 @@ def render_result(good, emoji, title, message, rows=()):
         with ui.row().classes("items-center gap-4 no-wrap"):
             ui.label(emoji).classes("result-emoji")
             ui.label(title).classes("result-title")
-        ui.label(message).classes("text-lg")
+        ui.label(message).classes("result-text")
         if rows:
             with ui.expansion("Technical details (for experts)", icon="code") \
-                    .classes("w-full text-white").props("dark"):
+                    .classes("w-full").style("color: #1b3a5c"):
                 for label, value in rows:
                     ui.label(f"{label}: {value}").classes("text-sm break-all")
 
@@ -169,34 +218,46 @@ def render_result(good, emoji, title, message, rows=()):
 
 @ui.page("/")
 def index():
+    ui.add_head_html(FONT_LINK)
     ui.add_css(CSS)
     state = {"protect": None, "restore": None, "last": None}  # chosen files, last output
 
-    with ui.column().classes("w-full max-w-3xl mx-auto gap-5 px-4 py-6 items-stretch"):
-        with ui.column().classes("items-center gap-1 w-full"):
-            ui.label("🔐").classes("lock")
+    for emoji, left, top, delay in (("⭐", "6%", "20%", 0), ("✨", "92%", "34%", 1.2),
+                                    ("🔑", "4%", "58%", .6), ("🛡️", "93%", "64%", 1.8)):
+        ui.label(emoji).classes("decor").style(f"left: {left}; top: {top}; "
+                                               f"animation-delay: {delay}s")
+
+    with ui.column().classes("w-full max-w-3xl mx-auto gap-5 px-4 py-6 items-stretch") \
+            .style("position: relative; z-index: 1; padding-bottom: 7rem"):
+        with ui.column().classes("items-center gap-2 w-full"):
+            ui.label("🛡️🔑🔒").classes("mascot")
             ui.label("File Protection Utility").classes("title")
-            ui.label("Lock a file with a password. Unlock it again whenever you need it.") \
-                .classes("tagline")
+            ui.label("Turn your file into a secret code with a password. Only the right "
+                     "password can turn it back!").classes("tagline")
+            with ui.row().classes("gap-2 justify-center flex-wrap"):
+                for text, color in (("🔑 Password", "#ff5da2"), ("🛡️ Encrypted", "#3a86ff"),
+                                    ("🏠 Stays on your computer", "#2ecc71")):
+                    ui.label(text).classes("badge-kid").style(f"--bc: {color}")
 
         mode = ui.toggle({"protect": "🔒 Protect a file", "restore": "🔓 Restore a file"},
                          value="protect") \
-            .props("no-caps unelevated spread size=lg color=dark text-color=white "
-                   "toggle-color=cyan-13 toggle-text-color=black").classes("w-full")
+            .props("no-caps unelevated spread size=lg rounded color=white text-color=blue-9 "
+                   "toggle-color=orange-6 toggle-text-color=white").classes("w-full")
 
         # =============== Protect ===============
         with ui.column().classes("w-full gap-5") as protect_panel:
-            with ui.card().classes("panel w-full gap-3 p-5"):
+            with ui.card().classes("panel panel-blue w-full gap-3 p-5"):
                 with ui.row().classes("items-center gap-3 no-wrap"):
                     ui.label("1").classes("step-num")
-                    ui.label("Choose the file to lock").classes("step-title")
-                p_chosen = ui.label("No file chosen yet.").classes("chosen")
+                    ui.label("Pick your file 📁").classes("step-title")
+                p_chosen = ui.label("📂 No file chosen yet.").classes("chosen")
 
                 async def on_protect_upload(e):
                     name, data = await read_upload(e)
                     p_upload.reset()
                     state["protect"] = (name, data)
                     p_chosen.set_text(f"✅ {name}  ({pretty_size(len(data))})")
+                    p_chosen.classes(add="ok")
 
                 p_upload = ui.upload(label="📎 Tap here and choose any file",
                                      auto_upload=True, max_files=1,
@@ -205,30 +266,30 @@ def index():
                                      on_rejected=lambda: ui.notify(
                                          f"That file is too big. The limit is {MAX_MB} MB.",
                                          type="warning")) \
-                    .props("flat bordered dark color=cyan-13").classes("w-full")
+                    .props("flat color=blue-6 text-color=white").classes("kid-upload")
 
-            with ui.card().classes("panel w-full gap-3 p-5"):
+            with ui.card().classes("panel panel-pink w-full gap-3 p-5"):
                 with ui.row().classes("items-center gap-3 no-wrap"):
                     ui.label("2").classes("step-num")
-                    ui.label("Make a secret password").classes("step-title")
-                p_pass = ui.input("Password (at least 8 characters)", password=True,
+                    ui.label("Make a secret password 🔑").classes("step-title")
+                p_pass = ui.input("Password (8+ characters)", password=True,
                                   password_toggle_button=True) \
-                    .props("outlined dark color=cyan-13").classes("w-full")
+                    .props(INPUT_PROPS).classes("w-full")
                 p_pass2 = ui.input("Type the password again", password=True,
                                    password_toggle_button=True) \
-                    .props("outlined dark color=cyan-13").classes("w-full")
+                    .props(INPUT_PROPS).classes("w-full")
                 ui.label("⚠️ Don't forget this password! If you lose it, nobody can open "
                          "the file again, not even me.").classes("warn")
 
-            with ui.card().classes("panel w-full gap-3 p-5"):
+            with ui.card().classes("panel panel-green w-full gap-3 p-5"):
                 with ui.row().classes("items-center gap-3 no-wrap"):
                     ui.label("3").classes("step-num")
-                    ui.label("Lock it").classes("step-title")
+                    ui.label("Lock it up! 🔒").classes("step-title")
                 with ui.row().classes("gap-3 items-center"):
                     protect_btn = ui.button("🔒  PROTECT IT").props("no-caps unelevated") \
-                        .classes("big-btn")
-                    again_btn = ui.button("Download again").props("no-caps outline") \
-                        .classes("alt-btn")
+                        .classes("candy candy-green").style("background: #2ecc71 !important")
+                    again_btn = ui.button("Download again").props("no-caps unelevated") \
+                        .classes("candy-outline").style("background: #fff !important; color: #1d5fd1 !important")
                     again_btn.visible = False
 
             p_result = ui.column().classes("w-full gap-3")
@@ -252,7 +313,7 @@ def index():
                 except Exception as err:
                     p_result.clear()
                     with p_result:
-                        render_result(False, "❌", "Something went wrong", str(err))
+                        render_result(False, "😟", "Oops, something went wrong", str(err))
                 else:
                     out_name = os.path.basename(name) + ".protected"
                     state["last"] = (out_name, blob)
@@ -261,8 +322,8 @@ def index():
                     p_result.clear()
                     with p_result:
                         render_result(
-                            True, "🔒", "File locked!",
-                            f"Your file is now scrambled and saved as \"{out_name}\". "
+                            True, "🔒", "Locked up tight!",
+                            f"Your file is now a secret code, saved as \"{out_name}\". "
                             "Keep the password safe. You need it to unlock the file.",
                             [("Original file", f"{name} ({pretty_size(len(data))})"),
                              ("Protected file", f"{out_name} ({pretty_size(len(blob))})"),
@@ -283,18 +344,19 @@ def index():
 
         # =============== Restore ===============
         with ui.column().classes("w-full gap-5") as restore_panel:
-            with ui.card().classes("panel w-full gap-3 p-5"):
+            with ui.card().classes("panel panel-blue w-full gap-3 p-5"):
                 with ui.row().classes("items-center gap-3 no-wrap"):
                     ui.label("1").classes("step-num")
-                    ui.label("Choose the locked file").classes("step-title")
+                    ui.label("Pick the locked file 🔒").classes("step-title")
                 ui.label("It ends with .protected").classes("hint")
-                r_chosen = ui.label("No file chosen yet.").classes("chosen")
+                r_chosen = ui.label("📂 No file chosen yet.").classes("chosen")
 
                 async def on_restore_upload(e):
                     name, data = await read_upload(e)
                     r_upload.reset()
                     state["restore"] = (name, data)
                     r_chosen.set_text(f"✅ {name}  ({pretty_size(len(data))})")
+                    r_chosen.classes(add="ok")
 
                 r_upload = ui.upload(label="📎 Tap here and choose the .protected file",
                                      auto_upload=True, max_files=1,
@@ -302,21 +364,21 @@ def index():
                                      on_upload=on_restore_upload,
                                      on_rejected=lambda: ui.notify(
                                          "That file is too big.", type="warning")) \
-                    .props("flat bordered dark color=cyan-13").classes("w-full")
+                    .props("flat color=blue-6 text-color=white").classes("kid-upload")
 
-            with ui.card().classes("panel w-full gap-3 p-5"):
+            with ui.card().classes("panel panel-pink w-full gap-3 p-5"):
                 with ui.row().classes("items-center gap-3 no-wrap"):
                     ui.label("2").classes("step-num")
-                    ui.label("Type the password").classes("step-title")
+                    ui.label("Say the magic password 🗝️").classes("step-title")
                 r_pass = ui.input("Password", password=True, password_toggle_button=True) \
-                    .props("outlined dark color=cyan-13").classes("w-full")
+                    .props(INPUT_PROPS).classes("w-full")
 
-            with ui.card().classes("panel w-full gap-3 p-5"):
+            with ui.card().classes("panel panel-orange w-full gap-3 p-5"):
                 with ui.row().classes("items-center gap-3 no-wrap"):
                     ui.label("3").classes("step-num")
-                    ui.label("Unlock it").classes("step-title")
+                    ui.label("Open it! 🔓").classes("step-title")
                 restore_btn = ui.button("🔓  RESTORE IT").props("no-caps unelevated") \
-                    .classes("pink-btn")
+                    .classes("candy candy-orange").style("background: #ff9f1c !important")
 
             r_result = ui.column().classes("w-full gap-3")
 
@@ -335,17 +397,17 @@ def index():
                 except ProtectError as err:
                     r_result.clear()
                     with r_result:
-                        render_result(False, "🚫", "Could not unlock", str(err))
+                        render_result(False, "🚫", "Can't open it", str(err))
                 except Exception as err:
                     r_result.clear()
                     with r_result:
-                        render_result(False, "❌", "Something went wrong", str(err))
+                        render_result(False, "😟", "Oops, something went wrong", str(err))
                 else:
                     ui.download.content(data, name, "application/octet-stream")
                     r_result.clear()
                     with r_result:
                         render_result(
-                            True, "🔓", "File unlocked!",
+                            True, "🔓", "Unlocked! Welcome back!",
                             f"Your original file \"{name}\" is back and is being downloaded.",
                             [("Restored file", f"{name} ({pretty_size(len(data))})"),
                              ("Restored SHA-256", sha256_of(data))])
@@ -357,9 +419,9 @@ def index():
         protect_panel.bind_visibility_from(mode, "value", backward=lambda v: v == "protect")
         restore_panel.bind_visibility_from(mode, "value", backward=lambda v: v == "restore")
 
-        ui.label("Your file stays on your own computer. It is never uploaded to the internet "
-                 "and nothing is saved by the app.").classes("hint text-center")
+        ui.label("🏠 Your file stays on your own computer. It is never uploaded to the "
+                 "internet and nothing is saved by the app.").classes("footer-pill")
 
 
 if __name__ in {"__main__", "__mp_main__"}:
-    ui.run(title="File Protection Utility", favicon="🔐", dark=True)
+    ui.run(title="File Protection Utility", favicon="🔐", dark=False)
